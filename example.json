@@ -1,0 +1,56 @@
+{
+  "leaves": [
+    {
+      "leaf": "13r",
+      "label": "13 recto",
+      "policy": "scan"
+    },
+    {
+      "leaf": "13v",
+      "label": "Blank verso",
+      "policy": "scan"
+    },
+    {
+      "leaf": "14",
+      "label": "Missing in original",
+      "policy": "absent"
+    },
+    {
+      "leaf": "Plate",
+      "label": "Foldout insert",
+      "policy": "scan"
+    },
+    {
+      "leaf": "15r",
+      "label": "15 recto",
+      "policy": "scan"
+    },
+    {
+      "leaf": "Guard",
+      "label": "Modern guard",
+      "policy": "skip"
+    }
+  ],
+  "captures": [
+    {
+      "file": "L01.tif",
+      "leaf": "13r"
+    },
+    {
+      "file": "L02.tif",
+      "leaf": "Plate"
+    },
+    {
+      "file": "L03.tif",
+      "leaf": "Plate"
+    },
+    {
+      "file": "L04.tif",
+      "leaf": "15r"
+    },
+    {
+      "file": "L05.tif",
+      "leaf": "Loose"
+    }
+  ]
+}

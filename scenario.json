@@ -1,0 +1,68 @@
+{
+  "title": "The duplicate foldout is removed",
+  "note": "Remove the duplicate foldout file L03.tif. L02.tif becomes a reliable reference, narrowing the missing 13v search to the space between L01.tif and L02.tif.",
+  "input": {
+    "leaves": [
+      {
+        "leaf": "13r",
+        "label": "13 recto",
+        "policy": "scan"
+      },
+      {
+        "leaf": "13v",
+        "label": "Blank verso",
+        "policy": "scan"
+      },
+      {
+        "leaf": "14",
+        "label": "Missing in original",
+        "policy": "absent"
+      },
+      {
+        "leaf": "Plate",
+        "label": "Foldout insert",
+        "policy": "scan"
+      },
+      {
+        "leaf": "15r",
+        "label": "15 recto",
+        "policy": "scan"
+      },
+      {
+        "leaf": "Guard",
+        "label": "Modern guard",
+        "policy": "skip"
+      }
+    ],
+    "captures": [
+      {
+        "file": "L01.tif",
+        "leaf": "13r"
+      },
+      {
+        "file": "L02.tif",
+        "leaf": "Plate"
+      },
+      {
+        "file": "L04.tif",
+        "leaf": "15r"
+      },
+      {
+        "file": "L05.tif",
+        "leaf": "Loose"
+      }
+    ]
+  },
+  "table": "slips",
+  "expected": [
+    {
+      "position": 2,
+      "leaf": "13v",
+      "label": "Blank verso",
+      "before": "L01.tif",
+      "beforeLeaf": "13r",
+      "after": "L02.tif",
+      "afterLeaf": "Plate"
+    }
+  ]
+}

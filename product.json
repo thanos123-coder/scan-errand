@@ -1,0 +1,33 @@
+{
+  "name": "Scan Errand",
+  "slug": "scan-errand",
+  "job": "Align the page log for a bound volume to a capture manifest and produce a rescan slip that accounts for inserts, blanks and intentional omissions.",
+  "category": "Creative production",
+  "color": "#874129",
+  "tint": "#fbe9da",
+  "story": "As a digitization technician, you compare a ledger’s collation log against last night’s captures. Leaf 14 never existed in the damaged original, a blank verso needs a scan and a folded insert has two files. Prepare a retrieval slip without requesting the nonexistent leaf.",
+  "tables": {
+    "leaves": "List unique leaf identifiers in physical order with label and policy. Use scan for required pages including blanks and inserts, absent for missing originals or skip for deliberate omissions.",
+    "captures": "List unique file identifiers in capture order with their recorded leaf. Unknown leaf identifiers are allowed so they can be investigated."
+  },
+  "method": "Count captures per leaf. From required leaves with exactly one file, find a longest increasing sequence of physical positions in capture order. Use this sequence as provisional reference points. Classify other files as extras, duplicates, excluded captures or possible order errors. Locate each required missing leaf between the nearest reference files on either side.",
+  "handoff": "The operator brings slips to the scanner to retrieve missed pages. The manifest table preserves omission reasons and the files requiring inspection. Reassign an incorrectly labeled file before ordering a rescan.",
+  "limits": "Reference points depend on accurate labels. A file can be present yet blurred or incorrectly cropped. Examine the images before closing a slip.",
+  "checks": "An absent leaf generates no slip. A required blank without a file does. Duplicate images cannot serve as reference points. A missing first page has no preceding file.",
+  "pilot": "Compare a volume with a physical page check. Record overlooked leaves, unnecessary rescans and trips back to storage.",
+  "review": {
+    "change": "The manifest now flags ties between equally long reference sequences and identifies which images compete for each position.",
+    "guide": "Check ambiguous in referenceSummary before using a retrieval slip. Compare selected images with other candidates at the same rank in referenceChoices.",
+    "test": "When images A, C, B, D refer to leaves in alphabetical order, B and C compete for rank 2. Removing C leaves a unique sequence.",
+    "limit": "Only unique captures of required leaves are eligible. Alternatives at different ranks may be incompatible."
+  },
+  "upgrade": {
+    "table": "reconciliation",
+    "title": "Inspect files before requesting rescans",
+    "guide": "Compare missing leaves and captures between the same two reference files. Raw difference counts all intervening files minus required leaves. Inspect duplicate, unlisted and excluded files before deciding what to retrieve.",
+    "example": "Between L01.tif and L04.tif the log requires 13v and Plate. Both intervening files say Plate, and L05.tif is outside the interval.",
+    "change": "A reconciliation sheet groups missing leaves by reference images and isolates nearby captures that may need relabeling.",
+    "limit": "Counts include all captured files inside the interval. Neither a balanced count nor a familiar file name establishes image identity."
+  },
+  "tip": "Match both reference leaf IDs to their filenames before rescanning. Correcting a duplicate can change which neighboring leaf is a reliable guide."
+}
